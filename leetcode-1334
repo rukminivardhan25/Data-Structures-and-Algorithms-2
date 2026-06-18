@@ -1,0 +1,26 @@
+class Solution {
+public:
+    double angleClock(int hour, int minutes) {
+        double h;
+        if(hour!=12){
+            h=hour*30+(minutes/2.0);
+        }
+        else{
+            h=(minutes/2.0);
+        }
+        double m=6*minutes;
+        double ans;
+        if(h>m){
+            ans= h-m;
+        }
+        else{
+            ans=m-h;
+        }
+        if(ans< 360.0-ans){
+        return ans;
+        }
+        else{
+            return 360.0-ans;
+        }
+    }
+};
